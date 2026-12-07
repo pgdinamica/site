@@ -12,7 +12,7 @@ billboard: 1   # destaque do topo de /cursos/ (hoje só o SQL)
 level: "Do zero"
 format: "Gravado · com Lab SQL e encontros ao vivo"
 summary: Aprenda SQL praticando desde o primeiro dia, com exercícios corrigidos na hora no Lab SQL.
-price_label: R$ 357          # preço normal; o da Black fica em offer.price e troca sozinho
+price_label: R$ 457          # preço regular; o da pré-venda fica em offer.price e troca sozinho
 instructors: [kizzy-terra]
 cta: Quero começar a praticar hoje
 
@@ -43,10 +43,14 @@ perks:
   - Certificado de conclusão
 
 offer:
-  deadline: "2026-11-30T23:59:59-03:00"   # depois disso a página mostra o preço regular sozinha
-  deadline_text: "segunda, 30/11, às 23h59 (Brasília)"
-  price: R$ 297
-  price_after: R$ 357
+  deadline: "2027-01-07T23:59:59-03:00"   # fim da pré-venda; depois a página mostra o preço regular sozinha
+  deadline_text: "quinta, 7/1, às 23h59 (Brasília)"
+  tag: Pré-venda
+  title: Preço da pré-venda
+  after_label: "Depois da pré-venda:"
+  note: "A Black Friday acabou, mas a pré-venda continua até 7 de janeiro de 2027."
+  price: R$ 357
+  price_after: R$ 457
   bonus:
     show: true                            # mudar para false quando chegar à 10ª compra
     deadline: "2026-11-29T00:00:00-03:00" # some após a live de sábado, 28/11
@@ -125,6 +129,6 @@ faq:
   - { q: "Tenho pouco tempo. Vou dar conta?", a: "As aulas são gravadas e o Lab abre quando você quiser, inclusive para um exercício rápido no intervalo. Você tem 1 ano de acesso para estudar no seu ritmo." }
   - { q: "Tem certificado?", a: "Sim. Ao concluir o curso, você recebe um certificado em seu nome." }
   - { q: "Por quanto tempo tenho acesso?", a: "1 ano a partir da compra, para aulas, material e Lab." }
-  - { q: "Por que comprar agora e não depois?", a: "Porque esta é a última vez que o SQL para Análise de Dados 3.0 sai por R$ 297. Depois de segunda, 30/11, às 23h59, passa a R$ 357. E o bônus da análise de currículo é só para as 10 primeiras compras.", offer_only: true }
+  - { q: "Por que comprar agora e não depois?", a: "Porque o preço de pré-venda, R$ 357, vale só até quinta, 7/1, às 23h59. Depois, o SQL para Análise de Dados 3.0 passa a R$ 457.", offer_only: true }
   - { q: "E se eu não gostar?", a: "Você tem 7 dias para pedir o reembolso de 100% do valor." }
 ---

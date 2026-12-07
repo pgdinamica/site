@@ -142,9 +142,9 @@
         </div>
         <div class="pricing-card">
           {% if m.offer %}
-          <h2><span data-until="{{ o.deadline }}">Preço da Black</span><span data-after="{{ o.deadline }}" hidden>Investimento</span></h2>
+          <h2><span data-until="{{ o.deadline }}">{{ o.title or "Preço da Black" }}</span><span data-after="{{ o.deadline }}" hidden>Investimento</span></h2>
           <div class="sales-count" data-until="{{ o.deadline }}" data-countdown="{{ o.deadline }}" data-boxes role="timer">{% for u in ["dias","horas","min","seg"] %}<div><b>--</b><span>{{ u }}</span></div>{% endfor %}</div>
-          <p class="sales-after" data-until="{{ o.deadline }}">Depois da Black: <s>{{ o.price_after }}</s></p>
+          <p class="sales-after" data-until="{{ o.deadline }}">{{ o.after_label or "Depois da Black:" }} <s>{{ o.price_after }}</s></p>
           <p class="pricing-price" data-until="{{ o.deadline }}">{{ o.price }}</p>
           <p class="pricing-price" data-after="{{ o.deadline }}" hidden>{{ o.price_after }}</p>
           {% else %}
@@ -152,7 +152,7 @@
           <p class="pricing-price">{{ course.price_label }}</p>
           {% endif %}
           {% if m.installments %}<p class="pricing-inst" data-until="{{ o.deadline }}">{{ m.installments }}</p>{% endif %}
-          {% if m.offer %}<p class="pricing-note" data-until="{{ o.deadline }}">Esta é a última vez que o {{ course.title }} {{ course.edition }} sai por este preço.</p>{% else %}<p class="pricing-note">{{ m.price_note }}</p>{% endif %}
+          {% if m.offer %}{% if o.note %}<p class="pricing-note" data-until="{{ o.deadline }}"><b>{{ o.note }}</b></p>{% endif %}<p class="pricing-note" data-until="{{ o.deadline }}">Esta é a última vez que o {{ course.title }} {{ course.edition }} sai por este preço.</p>{% else %}<p class="pricing-note">{{ m.price_note }}</p>{% endif %}
           {% if m.checkout %}
           <a class="btn btn-primary btn-lg" href="{{ m.checkout }}" target="_blank" rel="noopener">{% if m.offer %}<span data-until="{{ o.deadline }}">Quero garantir os {{ o.price }}</span><span data-after="{{ o.deadline }}" hidden>{{ m.cta }}</span>{% else %}{{ m.cta }}{% endif %}</a>
           {% else %}
