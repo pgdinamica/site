@@ -50,7 +50,7 @@ audience:
   levels:
     - { title: "Começando", text: "Parte de uma consulta pronta e vai adaptando." }
     - { title: "Já escreve SELECT e GROUP BY", text: "Monta as consultas do zero." }
-    - { title: "Já tem fluência", text: "Pega os desafios extras, com JOIN, CTE e funções de janela." }
+    - { title: "Já tem fluência", text: "Faz os desafios extras." }
   note: "O Módulo 1 do curso (SELECT, WHERE, ORDER BY, COUNT e GROUP BY) ajuda bastante, mas a ideia é pôr a mão na massa. Serve também para quem já analisa dados em Excel, BI ou pandas e quer ver o mesmo raciocínio em SQL."
   not_for: "quem quer aprender a sintaxe de SQL do zero, passo a passo (para isso existe o curso), nem para quem quer só assistir sem praticar."
 
