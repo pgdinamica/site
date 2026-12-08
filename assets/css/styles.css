@@ -1008,3 +1008,10 @@ h1, h2, h3, h4 {
 
 /* Ícone sem tamanho próprio acompanha o texto (evita setas gigantes). `:where` não vence nenhuma outra regra. */
 :where(svg:not([width])) { width: 1.1em; height: 1.1em; flex: none; vertical-align: -0.15em; }
+
+/* Menu com 7 itens: em telas médias, compacta e esconde o botão do canal para não estourar */
+@media (min-width: 861px) and (max-width: 1040px) {
+  .nav-links { gap: 0.1rem; }
+  .nav-links a { padding: 0.5rem 0.5rem; font-size: 0.86rem; }
+  .nav-cta .btn-primary { display: none; }
+}

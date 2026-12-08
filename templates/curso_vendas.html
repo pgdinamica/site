@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import icon %}
-{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=5">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=6">{% endblock %}
 {% block body_attrs %} class="course-page sales-page"{% endblock %}
 {% set m = course.meta %}
 {% set o = m.offer or {} %}
@@ -134,7 +134,7 @@
           <span class="eyebrow on-dark">Tudo o que você recebe</span>
           <h2 id="offer-h">Entrando hoje, você leva:</h2>
           <ul class="offer-list">
-            {% for i in m.receive %}<li>{{ icon("check") }}<div><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></li>{% endfor %}
+            {% for i in m.receive %}<li>{{ icon("check") }}<div><h3>{{ i.title }}</h3><p>{{ i.text }}</p>{% if i.note %}<p class="offer-note" data-until="{{ i.note.until }}"{% if has_passed(i.note.until) %} hidden{% endif %}>{{ i.note.text }} <a href="{{ i.note.href }}">{{ i.note.label }} →</a></p>{% endif %}</div></li>{% endfor %}
           </ul>
           {% if o.bonus and o.bonus.show %}
           <aside class="sales-bonus" data-until="{{ o.bonus.deadline }}"><span>{{ o.bonus.badge }}</span><h3>{{ o.bonus.title }}</h3><p>{{ o.bonus.text }}</p></aside>
@@ -192,7 +192,7 @@
       <div class="wrap c-narrow">
         <span class="eyebrow reveal">Dúvidas</span>
         <h2 id="faq-h" class="reveal d1">Perguntas frequentes</h2>
-        <div class="faq">{% for f in course.faq %}<details class="faq-item"{% if f.offer_only %} data-until="{{ o.deadline }}"{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+        <div class="faq">{% for f in course.faq %}<details class="faq-item"{% if f.offer_only %} data-until="{{ o.deadline }}"{% elif f.until %} data-until="{{ f.until }}"{% if has_passed(f.until) %} hidden{% endif %}{% endif %}><summary>{{ f.q }}</summary><p>{% if f.html %}{{ f.html|safe }}{% else %}{{ f.a }}{% endif %}</p></details>{% endfor %}</div>
       </div>
     </section>
 

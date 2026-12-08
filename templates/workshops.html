@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon %}
+{% import "partials/workshop.html" as ws %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/stream.css?v=3"><link rel="stylesheet" href="/assets/css/workshops.css?v=6">{% endblock %}
+{% block body_attrs %} class="stream-body ws-list-page"{% endblock %}
+
+{# mode: "live", "rec" ou "both" (vitrine com um workshop só: o mesmo card muda de estado) #}
+{% macro card(w, mode) %}
+<li data-topics="{{ w.topic_slugs|join(' ') }}"{% if mode == "live" %} {{ ws.live(w) }}{% elif mode == "rec" %} {{ ws.rec(w) }}{% endif %}>
+  <a class="title-card" href="{{ w.url }}">
+    <img src="{{ w.thumb or w.backdrop }}" alt="" width="960" height="540" loading="lazy" decoding="async">
+    <span class="ws-card-badge">{{ ws.badge(w) }}</span>
+    <span class="tc-body">
+      <span class="tc-title">{{ w.title }}</span>
+      {% set topic = (w.topics[0] ~ " · ") if mode != "both" and w.topics else "" %}
+      {% if mode != "rec" %}<span class="ws-card-meta" {{ ws.live(w) }}>{{ topic }}{{ w.weekday_day }} · {{ w.hours }} · {{ w.price }}</span>{% endif %}
+      {% if mode != "live" %}<span class="ws-card-meta" {{ ws.rec(w) }}>{{ topic }}Gravado em {{ w.day }} · {% if w.recording and w.recording.checkout %}{{ w.recording.price }}{% else %}Gravação em breve{% endif %}</span>{% endif %}
+    </span>
+  </a>
+</li>
+{% endmacro %}
+
+{% block content %}
+    {% set tp = namespace(names=[]) %}
+    {% for w in workshops %}{% for t in w.topics or [] %}{% if t not in tp.names %}{% set tp.names = tp.names + [t] %}{% endif %}{% endfor %}{% endfor %}
+    {% set upcoming = workshops|rejectattr("ended")|list %}
+    {% set featured = upcoming[0] if upcoming else workshops[-1] %}
+    <h1 class="sr-only">Workshops do Programação Dinâmica</h1>
+
+    <!-- Destaque: o próximo workshop (sem próximos, a gravação mais recente) -->
+    <section class="billboard ws-billboard" aria-label="Workshop em destaque">
+      {% for w in workshops %}
+      <article class="bb-slide ws-hero" data-end="{{ w.end }}"{% if w.slug != featured.slug %} hidden{% endif %}>
+        <img class="bb-art" src="{{ w.backdrop }}" alt="" width="1920" height="1080" decoding="async">
+        <div class="bb-shade" aria-hidden="true"></div>
+        <div class="wrap bb-content">
+          <p class="bb-kicker"><img src="/assets/img/logo.png" width="10" height="20" alt=""> <span {{ ws.live(w) }}>Workshop ao vivo</span><span {{ ws.rec(w) }}>Workshop gravado</span></p>
+          <h2 class="bb-title">{{ w.title }}</h2>
+          {{ ws.meta_line(w) }}
+          <p class="bb-synopsis">{{ w.summary }}</p>
+          {{ ws.price_row(w) }}
+          <div class="bb-actions">
+            {# Aqui o botão só leva à página do workshop; a compra é feita lá #}
+            <a class="btn btn-primary btn-lg" href="{{ w.url }}" {{ ws.live(w) }}>Aproveitar oferta {{ icon("arrow-right") }}</a>
+            {% if w.recording and w.recording.checkout %}
+            <a class="btn btn-primary btn-lg" href="{{ w.url }}" {{ ws.rec(w) }}>Ver a gravação {{ icon("arrow-right") }}</a>
+            {% else %}
+            <span class="ws-soon" {{ ws.rec(w) }}>Gravação em breve</span>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+
+    {% set filter %}
+    <div class="wrap topic-filter-wrap ws-filter">
+      <div class="topic-filter" role="group" aria-label="Filtrar workshops por tema" id="wsFilter">
+        <span class="topic-filter-label">Temas</span>
+        <button type="button" class="topic-chip" data-topic="" aria-pressed="true">Todos</button>
+        {% for t in tp.names|sort %}
+        <button type="button" class="topic-chip" data-topic="{{ t|slug }}" aria-pressed="false">{{ t }}</button>
+        {% endfor %}
+      </div>
+      <p class="topic-filter-empty" id="wsEmpty" hidden>Nenhum workshop com esse tema.</p>
+    </div>
+    {% endset %}
+
+    <div class="ws-rows">
+      {% if workshops|length == 1 %}
+      {% set only = workshops[0] %}
+      <section class="stream-row ws-section" aria-labelledby="ws-all">
+        <div class="wrap">
+          <div class="row-head"><h2 id="ws-all"><span {{ ws.live(only) }}>Todos os workshops</span><span {{ ws.rec(only) }}>Gravações</span></h2></div>
+          <ul class="ws-grid">
+            {{ card(only, "both") }}
+            <li class="ws-teaser"><b>Novos temas em breve</b><span>Os próximos workshops aparecem aqui.</span></li>
+          </ul>
+        </div>
+      </section>
+      {{ filter }}
+      {% else %}
+      {{ filter }}
+      <section class="stream-row ws-section" data-ws-section aria-labelledby="ws-next"{% if not upcoming %} hidden{% endif %}>
+        <div class="wrap">
+          <div class="row-head"><h2 id="ws-next"><span class="row-kicker">Ao vivo</span>Próximos</h2></div>
+          <ul class="ws-grid">{% for w in workshops %}{{ card(w, "live") }}{% endfor %}</ul>
+        </div>
+      </section>
+      <section class="stream-row ws-section" data-ws-section aria-labelledby="ws-rec"{% if not workshops|selectattr("ended")|list %} hidden{% endif %}>
+        <div class="wrap">
+          <div class="row-head"><h2 id="ws-rec"><span class="row-kicker">Assista quando quiser</span>Gravações</h2></div>
+          <ul class="ws-grid">{% for w in workshops|reverse %}{{ card(w, "rec") }}{% endfor %}</ul>
+        </div>
+      </section>
+      {% endif %}
+
+      <div class="wrap">
+        <div class="ws-subscribe">
+          <div><h2>Quer saber dos próximos workshops?</h2><p>Eles são anunciados primeiro no canal do YouTube.</p></div>
+          <a class="btn btn-glass" href="{{ site.youtube_subscribe }}" target="_blank" rel="noopener">Inscrever-se no canal</a>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block scripts %}<script src="/assets/js/workshops.js" defer></script>{% endblock %}

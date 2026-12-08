@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon %}
+{% import "partials/workshop.html" as ws %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/stream.css?v=3"><link rel="stylesheet" href="/assets/css/workshops.css?v=6">{% endblock %}
+{% block body_attrs %} class="course-page ws-page"{% endblock %}
+{% set m = w.meta %}
+{% set teacher = w.instructors[0] %}
+{% set paths = {
+  "calendar": '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  "video": '<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>',
+  "play": '<circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/>',
+  "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>'
+} %}
+{% macro svg(name) -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ paths[name]|safe }}</svg>
+{%- endmacro %}
+{% macro facts(items) %}
+{% for f in items %}<li>{{ svg(f.icon) }}<div><b>{{ f.title }}</b><span>{{ f.text }}</span></div></li>{% endfor %}
+{% endmacro %}
+
+{% block content %}
+    <section class="course-hero has-backdrop" aria-labelledby="ws-title">
+      <img class="course-hero-backdrop" src="{{ w.backdrop }}" alt="" width="1920" height="1080" decoding="async">
+      <div class="course-hero-shade" aria-hidden="true"></div>
+      <div class="wrap course-hero-inner">
+        <div class="course-hero-copy">
+          <p class="bb-kicker"><img src="/assets/img/logo.png" width="10" height="20" alt=""> <span {{ ws.live(w) }}>Workshop ao vivo</span><span {{ ws.rec(w) }}>Workshop gravado</span></p>
+          <h1 id="ws-title">{{ w.title }}</h1>
+          {{ ws.meta_line(w) }}
+          <p class="lead">{{ w.summary }}</p>
+          {{ ws.price_row(w, price=false) }}
+        </div>
+      </div>
+    </section>
+
+    <div class="ws-body">
+      <div class="wrap ws-layout">
+        <aside class="ws-aside" aria-label="Inscrição">
+          <div class="ws-box">
+            <div>{{ ws.badge(w) }}</div>
+            <p class="ws-box-price"><span {{ ws.live(w) }}>{{ w.price }}</span><span {{ ws.rec(w) }}>{{ m.recording.price if m.recording else w.price }}</span></p>
+            {% if m.installments %}<p class="ws-box-inst" {{ ws.live(w) }}>{{ m.installments }}</p>{% endif %}
+            {{ ws.buy(w, cls="ws-wide") }}
+            <ul class="ws-includes">
+              {% for i in m.includes %}<li {{ ws.live(w) }}>{{ icon("check") }}{{ i }}</li>{% endfor %}
+              {% for i in m.includes_recording %}<li {{ ws.rec(w) }}>{{ icon("check") }}{{ i }}</li>{% endfor %}
+              <li {{ ws.live(w) }}>{{ svg("shield") }}{{ m.refund or "Garantia de 7 dias" }}</li>
+              <li {{ ws.rec(w) }}>{{ svg("shield") }}Garantia de 7 dias</li>
+            </ul>
+            {% if box_course %}<p class="ws-box-course">Vai fazer o curso de SQL? <a href="#curso">O curso já inclui este workshop →</a></p>{% endif %}
+          </div>
+        </aside>
+
+        <div class="ws-main">
+          <ul class="ws-facts" {{ ws.live(w) }}>{{ facts(m.facts) }}</ul>
+          <ul class="ws-facts" {{ ws.rec(w) }}>{{ facts(m.facts_recording) }}</ul>
+
+          <section aria-labelledby="agenda-h">
+            <span class="eyebrow">O que vamos fazer</span>
+            <h2 id="agenda-h">{{ m.agenda.title }}</h2>
+            <div class="ws-intro">{{ m.agenda.intro|md }}</div>
+            <ol class="ws-steps">{% for i in m.agenda["items"] %}<li><span>{{ "%02d"|format(loop.index) }}</span><div><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></li>{% endfor %}</ol>
+          </section>
+
+          <section aria-labelledby="aud-h">
+            <span class="eyebrow">Para quem é</span>
+            <h2 id="aud-h">{{ m.audience.title }}</h2>
+            <div class="ws-intro"><p>{{ m.audience.intro }}</p></div>
+            <ol class="ws-steps">{% for i in m.audience.levels %}<li><span>{{ loop.index }}</span><div><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></li>{% endfor %}</ol>
+            <p class="ws-note">{{ m.audience.note }}</p>
+            <p class="ws-not"><b>Não é para</b> {{ m.audience.not_for }}</p>
+          </section>
+
+          <section class="instructor-card ws-teacher" aria-labelledby="who-h">
+            <a class="instructor-photo" href="{{ teacher.url }}" tabindex="-1" aria-hidden="true"><img src="{{ teacher.photo }}" alt="" width="900" height="1100" loading="lazy"></a>
+            <div>
+              <span class="eyebrow">Com quem</span>
+              <h2 id="who-h"><a href="{{ teacher.url }}">{{ teacher.name }}</a></h2>
+              <p class="instructor-role">{{ teacher.role }}</p>
+              <p>{{ m.bio }}</p>
+              <a class="founder-link" href="{{ teacher.url }}">Conheça a trajetória completa {{ icon("arrow-right") }}</a>
+            </div>
+          </section>
+
+          {% if box_course %}
+          {% set offer = box_course.meta.get("offer") %}
+          <section class="ws-course" id="curso" aria-labelledby="curso-h">
+            <span class="eyebrow on-dark">Prefere ir além?</span>
+            <h2 id="curso-h">{{ m.course_box.title }}</h2>
+            <ul>{% for i in m.course_box["items"] %}<li>{{ i }}</li>{% endfor %}</ul>
+            <div class="ws-course-foot">
+              {% if offer %}
+              {% set limit = offer.deadline.split("T")[0].split("-") %}
+              <p data-until="{{ offer.deadline }}"{% if has_passed(offer.deadline) %} hidden{% endif %}><span class="ws-badge">Pré-venda</span> <b>{{ offer.price }}</b> <span>até {{ limit[2]|int }} de {{ months[limit[1]|int - 1] }}</span></p>
+              {% endif %}
+              <a class="btn btn-glass" href="{{ box_course.url }}">Conhecer o curso →</a>
+            </div>
+          </section>
+          {% endif %}
+
+          <section aria-labelledby="faq-h">
+            <span class="eyebrow">Dúvidas</span>
+            <h2 id="faq-h">Perguntas frequentes</h2>
+            <div class="faq">{% for f in m.faq %}<details class="faq-item"{% if f.live_only %} {{ ws.live(w) }}{% elif f.rec_only %} {{ ws.rec(w) }}{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    {# Barra de compra fixa no celular #}
+    {% if w.checkout %}
+    <div class="ws-bar" {{ ws.live(w) }}>
+      <p><b>{{ w.price }}</b> <span>ou até 12x</span></p>
+      <a class="btn btn-primary" href="{{ w.checkout }}" target="_blank" rel="noopener">Garantir vaga →</a>
+    </div>
+    {% endif %}
+    {% if m.recording and m.recording.checkout %}
+    <div class="ws-bar" {{ ws.rec(w) }}>
+      <p><b>{{ m.recording.price }}</b> <span>gravação</span></p>
+      <a class="btn btn-primary" href="{{ m.recording.checkout }}" target="_blank" rel="noopener">Comprar →</a>
+    </div>
+    {% endif %}
+{% endblock %}

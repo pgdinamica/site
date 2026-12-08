@@ -77,3 +77,8 @@
 
 /* destaques no texto do professor */
 .sales-page .instructor-card > div > p strong { color: var(--ink, #0b1c34); font-weight: 700; }
+
+/* Links discretos para o workshop avulso (longe do botão de compra) */
+.offer-list .offer-note { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--ink-line); font-size: 0.86rem; }
+.offer-note a { color: var(--emerald-bright); font-weight: 600; text-decoration: underline; }
+.sales-page .faq-item p a { color: var(--emerald); font-weight: 600; }

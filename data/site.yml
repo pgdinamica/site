@@ -22,6 +22,7 @@ nav:
   # Outras páginas
   - { label: Blog, href: "/blog/", key: blog }
   - { label: Cursos, href: "/cursos/", key: cursos }
+  - { label: Workshops, href: "/workshops/", key: workshops }
 
 # Quantos itens aparecem nas seções da home.
 home:

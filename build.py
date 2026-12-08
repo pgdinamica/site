@@ -312,6 +312,68 @@ class Course(MetaFields):
         return groups
 
 
+WEEKDAYS = ["segunda", "terça", "quarta", "quinta", "sexta", "sábado", "domingo"]
+
+
+def hour(d: dt.datetime) -> str:
+    return f"{d.hour}h{d.minute:02d}" if d.minute else f"{d.hour}h"
+
+
+@dataclass
+class Workshop(MetaFields):
+    slug: str
+    meta: dict
+    instructors: list
+    starts: dt.datetime
+    ends: dt.datetime
+
+    @property
+    def url(self):
+        return f"/workshops/{self.slug}/"
+
+    @property
+    def topic_slugs(self):
+        return [to_slug(t) for t in (self.topics or [])]
+
+    @property
+    def ended(self):
+        """Estado no momento do build; no navegador, o oferta.js troca sozinho na hora certa."""
+        return dt.datetime.now(dt.timezone.utc) > self.ends
+
+    @property
+    def day(self):
+        return f"{self.starts.day:02d}/{self.starts.month:02d}"
+
+    @property
+    def weekday_day(self):
+        return f"{WEEKDAYS[self.starts.weekday()][:3].capitalize()}, {self.day}"
+
+    @property
+    def hours(self):
+        return f"{hour(self.starts)} às {hour(self.ends)}"
+
+
+def load_workshops(authors) -> list[Workshop]:
+    workshops = []
+    folder = CONTENT / "workshops"
+    for path in md_files(folder) if folder.exists() else []:
+        meta, _ = read_markdown(path)
+        require(meta, path, "title", "start", "end", "price")
+        try:
+            starts, ends = (dt.datetime.fromisoformat(str(meta[k])) for k in ("start", "end"))
+            if not (starts.tzinfo and ends.tzinfo):
+                raise ValueError
+        except ValueError:
+            raise BuildError(f'{rel(path)}: `start` e `end` no formato "2026-12-12T14:00:00-03:00".') from None
+        instructors = []
+        for a in meta.get("instructors") or []:
+            if a not in authors:
+                raise BuildError(f"{rel(path)}: instrutor '{a}' não existe em content/autores/.")
+            instructors.append(authors[a])
+        workshops.append(Workshop(path.stem, meta, instructors, starts, ends))
+    return sorted(workshops, key=lambda w: w.starts)
+
+
 # ---------------------------------------------------------------- blog: pastas e caminhos relativos
 
 def post_sources():
@@ -557,6 +619,7 @@ def build() -> int:
     authors = load_authors()
     posts = load_posts(authors, load_products(site))
     courses = load_courses(authors)
+    workshops = load_workshops(authors)
     outlets = press.get("outlets") or {}
     for item in press["items"]:
         info = outlets.get(item["outlet"]) or {}
@@ -600,8 +663,9 @@ def build() -> int:
     env.tests["contains_author"] = lambda speakers, author: author in (speakers or [])
     env.globals.update(site=site, authors=authors, courses=courses, press=press, posts=posts,
                        talks=talks, talk_photos=talk_photos, talk_posts=talk_posts, marcas=marcas, ads=ads, youtube_videos=youtube_videos,
-                       participacoes=participacoes, empresas=empresas,
-                       year=dt.date.today().year, video_embed=lambda v, t="": Markup(video_embed(v, t)))
+                       participacoes=participacoes, empresas=empresas, workshops=workshops,
+                       has_passed=lambda iso: dt.datetime.now(dt.timezone.utc) > dt.datetime.fromisoformat(iso),
+                       year=dt.date.today().year, months=MONTHS, video_embed=lambda v, t="": Markup(video_embed(v, t)))
 
     if OUT.exists():
         for child in OUT.iterdir():
@@ -668,13 +732,25 @@ def build() -> int:
                    page={"active": "cursos", "title": f"{lesson.title} — {course.title}",
                          "description": f"Aula {lesson.number} do curso {course.title}.",
                          "image": f"https://i.ytimg.com/vi/{lesson.video_id}/hqdefault.jpg" if lesson.video_id else course.cover})
+    if workshops:
+        render("workshops.html", "/workshops/", page={"active": "workshops", "title": "Workshops",
+               "description": "Workshops ao vivo e gravados do Programação Dinâmica, para praticar com dados reais.",
+               "image": workshops[-1].backdrop})
+    for workshop in workshops:
+        box = workshop.course_box
+        course = next((c for c in courses if box and c.slug == box["course"]), None)
+        if box and not course:
+            raise BuildError(f"content/workshops/{workshop.slug}.md: curso '{box['course']}' não existe.")
+        render("workshop.html", workshop.url, w=workshop, box_course=course,
+               page={"active": "workshops", "title": workshop.title, "description": workshop.summary,
+                     "image": workshop.backdrop})
     render("404.html", "/404.html", sitemap=False, page={"title": "Página não encontrada"})
     render("feed.xml", "/blog/feed.xml", sitemap=False)
     render("sitemap.xml", "/sitemap.xml", sitemap=False, urls=list(pages))
 
     lessons = sum(len(c.lessons) for c in courses)
     print(f"✓ site gerado em {OUT.name}/ — {len(posts)} posts, {len(authors)} autores, "
-          f"{len(courses)} cursos, {lessons} aulas ({time.time() - t0:.2f}s)")
+          f"{len(courses)} cursos, {lessons} aulas, {len(workshops)} workshop(s) ({time.time() - t0:.2f}s)")
     return 0
 
 

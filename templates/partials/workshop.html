@@ -1,0 +1,37 @@
+{# Troca "ao vivo" ↔ "gravação" pela data de término: o build define o estado inicial e o oferta.js atualiza no navegador #}
+{% macro live(w) %}data-until="{{ w.end }}"{% if w.ended %} hidden{% endif %}{% endmacro %}
+{% macro rec(w) %}data-after="{{ w.end }}"{% if not w.ended %} hidden{% endif %}{% endmacro %}
+
+{% macro badge(w, dated=true) %}
+<span class="ws-badge" {{ live(w) }}>Ao vivo{% if dated %} · {{ w.day }}{% endif %}</span>
+<span class="ws-badge is-green" {{ rec(w) }}>Gravação</span>
+{%- endmacro %}
+
+{# Botão de compra. Sem checkout, mostra o aviso no lugar (sem botão). #}
+{% macro buy(w, cls="btn-lg", live_label="Garantir minha vaga", rec_label="Comprar a gravação") %}
+{% if w.checkout %}<a class="btn btn-primary {{ cls }}" href="{{ w.checkout }}" target="_blank" rel="noopener" {{ live(w) }}>{{ live_label }} →</a>{% endif %}
+{% if w.recording and w.recording.checkout %}
+<a class="btn btn-primary {{ cls }}" href="{{ w.recording.checkout }}" target="_blank" rel="noopener" {{ rec(w) }}>{{ rec_label }} →</a>
+{% else %}
+<span class="ws-soon" {{ rec(w) }}>Gravação em breve</span>
+{% endif %}
+{%- endmacro %}
+
+{# Preço · professora · data #}
+{% macro meta_line(w) %}
+<p class="stream-meta">
+  <span class="sm-price"><span {{ live(w) }}>{{ w.price }}</span><span {{ rec(w) }}>{{ w.recording.price if w.recording else w.price }}</span></span>
+  <span>com {{ w.instructors|map(attribute="name")|join(" e ") }}</span>
+  <span><span {{ live(w) }}>{{ w.weekday_day }}, das {{ w.hours }}</span><span {{ rec(w) }}>Gravado em {{ w.day }}</span></span>
+</p>
+{%- endmacro %}
+
+{# Selo, preço e contagem regressiva #}
+{% macro price_row(w, price=true) %}
+<div class="ws-price-row">
+  {{ badge(w, dated=false) }}
+  {% if price %}<b {{ live(w) }}>{{ w.price }}</b><b {{ rec(w) }}>{{ w.recording.price if w.recording else w.price }}</b>{% endif %}
+  <span class="ws-count" data-until="{{ w.start }}"{% if has_passed(w.start) %} hidden{% endif %}>Começa em <span data-countdown="{{ w.start }}"></span></span>
+  <span class="ws-count" data-after="{{ w.start }}"{% if not has_passed(w.start) %} hidden{% endif %}><span {{ live(w) }}>Acontecendo agora</span></span>
+</div>
+{%- endmacro %}

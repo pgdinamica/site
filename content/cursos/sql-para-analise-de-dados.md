@@ -100,7 +100,7 @@ receive:
   - { title: "Lab SQL, liberado na hora", text: "Seu laboratório de prática, com exercícios corrigidos automaticamente." }
   - { title: "Versão 2.0 completa para começar hoje", text: "É a versão disponível por enquanto: todas as aulas e o material, do primeiro SELECT às subconsultas." }
   - { title: "Aulas novas da versão 3.0 em janeiro e fevereiro de 2027", text: "Chegam na sua área de membros sem custo extra." }
-  - { title: "3 encontros ao vivo com a Kizzy Terra", text: "1 em dezembro e 2 em janeiro, para tirar dúvidas e ir além." }
+  - { title: "3 encontros ao vivo com a Kizzy Terra", text: "1 em dezembro e 2 em janeiro, para tirar dúvidas e ir além.", note: { text: "Só quer o workshop de 12/12?", label: "Ele também é vendido avulso", href: /workshops/dados-eleitorais-sql/, until: "2026-12-12T17:00:00-03:00" } }
   - { title: "Certificado de conclusão", text: "Em seu nome, para colocar no currículo e no LinkedIn." }
   - { title: "1 ano de acesso a tudo", text: "Aulas, material e Lab, no seu ritmo." }
 
@@ -129,6 +129,7 @@ faq:
   - { q: "Tenho pouco tempo. Vou dar conta?", a: "As aulas são gravadas e o Lab abre quando você quiser, inclusive para um exercício rápido no intervalo. Você tem 1 ano de acesso para estudar no seu ritmo." }
   - { q: "Tem certificado?", a: "Sim. Ao concluir o curso, você recebe um certificado em seu nome." }
   - { q: "Por quanto tempo tenho acesso?", a: "1 ano a partir da compra, para aulas, material e Lab." }
+  - { q: "Posso comprar só o workshop de dezembro?", html: 'Pode: ele custa R$ 99 e está na <a href="/workshops/"><u>página de workshops</u></a>. O curso já inclui esse workshop, os outros dois encontros, o Lab e as aulas novas.', until: "2026-12-12T17:00:00-03:00" }
   - { q: "Por que comprar agora e não depois?", a: "Porque o preço de pré-venda, R$ 357, vale só até quinta, 7/1, às 23h59. Depois, o SQL para Análise de Dados 3.0 passa a R$ 457.", offer_only: true }
   - { q: "E se eu não gostar?", a: "Você tem 7 dias para pedir o reembolso de 100% do valor." }
 ---

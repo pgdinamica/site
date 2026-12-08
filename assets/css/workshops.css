@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Workshops: vitrine (sobre o stream.css) e página de cada workshop
+   ========================================================================== */
+.ws-badge { display: inline-block; font-family: var(--font-display); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 0.25rem 0.6rem; border-radius: 6px; background: var(--gold); color: #3a2c00; }
+.ws-badge.is-green { background: var(--emerald); color: #04170f; }
+.ws-soon { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-display); font-weight: 600; color: var(--gold); }
+.ws-price-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-top: 1.1rem; color: #fff; }
+.ws-price-row b { font: 700 2rem var(--font-display); }
+.ws-count { font-size: 0.95rem; color: #c4cede; }
+.ws-count [data-countdown] { font-family: var(--font-mono); color: var(--gold); }
+
+/* ---------- Vitrine ---------- */
+.ws-billboard { min-height: 0; }
+.ws-billboard .bb-slide { position: relative; min-height: clamp(560px, 78vh, 720px); }
+.ws-billboard .bb-slide[hidden] { display: none; }
+.ws-billboard .bb-content { padding-top: 7rem; padding-bottom: 4rem; }
+.ws-billboard .bb-title { font-size: clamp(2.3rem, 1.4rem + 3.6vw, 4.2rem); max-width: 16ch; }
+.ws-rows { padding-bottom: clamp(3rem, 7vw, 5rem); }
+.ws-grid { list-style: none; margin: 0.9rem 0 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.ws-grid > li.is-filtered, .ws-section[hidden] { display: none; }
+.ws-card-badge { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 1; }
+.ws-card-meta { margin-top: 0.4rem; font-size: 0.85rem; color: #c4cede; }
+.ws-teaser { display: flex; flex-direction: column; justify-content: flex-end; gap: 0.3rem; min-height: 170px; padding: 1.1rem; border: 1px dashed rgba(255,255,255,0.2); border-radius: 12px; color: var(--on-dark-muted); }
+.ws-teaser b { font-family: var(--font-display); font-size: 1.15rem; }
+.ws-teaser span { font-size: 0.85rem; }
+.ws-filter { padding-bottom: 0.4rem; }
+.ws-subscribe { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.08); }
+.ws-subscribe h2 { color: #fff; font-size: 1.15rem; }
+.ws-subscribe p { color: var(--on-dark-muted); margin-top: 0.2rem; }
+
+/* ---------- Página do workshop ---------- */
+.ws-page .course-hero.has-backdrop { min-height: clamp(560px, 76vh, 720px); }
+.ws-page .course-hero .lead { color: #d3dbe8; margin-top: 0.9rem; }
+.ws-page .course-hero .hero-actions { margin-top: 1.4rem; }
+.ws-body { background: #fff; padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 7vw, 5rem); }
+.ws-layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-areas: "main aside"; gap: clamp(2rem, 4vw, 3.5rem); align-items: start; }
+.ws-main { grid-area: main; display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 3.2rem); }
+.ws-main h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem); line-height: 1.15; margin: 0.5rem 0 0.7rem; }
+.ws-aside { grid-area: aside; position: sticky; top: 90px; align-self: start; }
+.ws-box { background: var(--ink); color: var(--on-dark); border-radius: var(--radius-lg); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.85rem; box-shadow: var(--shadow-lg); }
+.ws-box-price { font: 700 2.4rem/1 var(--font-display); color: #fff; margin: 0; }
+.ws-box-inst { color: var(--on-dark-muted); font-size: 0.9rem; margin-top: -0.5rem; }
+.ws-box .ws-wide { justify-content: center; }
+.ws-includes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.9rem; }
+.ws-includes li { display: flex; gap: 0.55rem; align-items: flex-start; }
+.ws-includes li[hidden] { display: none; }
+.ws-includes svg { width: 15px; height: 15px; flex: none; margin-top: 0.25rem; color: var(--emerald-bright); }
+.ws-box-course { border-top: 1px solid var(--ink-line); padding-top: 0.85rem; font-size: 0.88rem; color: var(--on-dark-muted); }
+.ws-box-course a { color: var(--emerald-bright); font-weight: 600; text-decoration: underline; }
+
+.ws-facts { list-style: none; margin: 0 0 -0.5rem; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.ws-facts[hidden] { display: none; }
+.ws-facts li { display: flex; gap: 0.75rem; align-items: flex-start; background: var(--paper-2); border: 1px solid var(--paper-line); border-radius: 12px; padding: 0.85rem 1rem; }
+.ws-facts svg { width: 20px; height: 20px; flex: none; color: var(--emerald); margin-top: 0.15rem; }
+.ws-facts b { display: block; color: var(--text-strong); font-size: 0.95rem; line-height: 1.35; }
+.ws-facts span { display: block; color: var(--text-muted); font-size: 0.82rem; }
+
+.ws-intro { color: var(--text); line-height: 1.6; margin-bottom: 0.6rem; }
+.ws-intro strong { color: var(--text-strong); }
+.ws-steps { list-style: none; margin: 0; padding: 0; }
+.ws-steps li { display: flex; gap: 0.9rem; padding: 0.9rem 0; border-top: 1px solid var(--paper-line); }
+.ws-steps li > span { flex: none; width: 1.6rem; padding-top: 0.15rem; font: 600 0.82rem var(--font-mono); color: var(--emerald); }
+.ws-steps h3 { font-size: 1rem; }
+.ws-steps p { color: var(--text); font-size: 0.95rem; margin-top: 0.15rem; }
+.ws-note { color: var(--text); font-size: 0.95rem; margin-top: 0.8rem; }
+.ws-not { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.8rem; padding-left: 0.75rem; border-left: 3px solid var(--paper-line); }
+.ws-not b { color: var(--text-strong); }
+
+/* Professora: o mesmo cartão das páginas de curso, ajustado à coluna */
+.ws-main .instructor-card { grid-template-columns: 220px minmax(0, 1fr); gap: 1.5rem; max-width: none; }
+.ws-main .ws-teacher h2 { margin: 0.5rem 0 0; }
+.ws-teacher .founder-link { display: inline-flex; margin-top: 0.8rem; }
+
+.ws-course { background: var(--ink); color: var(--on-dark); border-radius: var(--radius-lg); padding: clamp(1.4rem, 3vw, 1.9rem); scroll-margin-top: 90px; }
+.ws-main .ws-course h2 { color: #fff; font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.65rem); }
+.ws-course ul { list-style: disc; padding-left: 1.2rem; font-size: 0.95rem; line-height: 1.8; }
+.ws-course-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; margin-top: 1.1rem; }
+.ws-course-foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.ws-course-foot b { font: 700 1.4rem var(--font-display); color: #fff; }
+.ws-course-foot p > span:last-child { font-size: 0.85rem; color: var(--on-dark-muted); }
+.ws-main .faq { margin-top: 0.6rem; }
+
+.ws-bar { display: none; }
+
+@media (max-width: 960px) {
+  .ws-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "aside" "main"; }
+  .ws-aside { position: static; }
+  .ws-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem var(--gutter) calc(0.7rem + env(safe-area-inset-bottom)); background: var(--ink); border-top: 1px solid var(--ink-line); color: #fff; }
+  .ws-bar b { font: 700 1.25rem var(--font-display); }
+  .ws-bar p span { font-size: 0.8rem; color: var(--on-dark-muted); }
+  .ws-page { padding-bottom: 72px; background: var(--ink); }
+}
+@media (max-width: 760px) {
+  .ws-billboard .bb-slide { min-height: 0; }
+  .ws-billboard .bb-content { padding-top: 0; padding-bottom: 2rem; }
+  .ws-billboard .bb-art { margin-top: 60px; }
+  .ws-billboard .bb-shade { top: 60px; }
+  .ws-billboard .bb-actions .btn { flex: 0 1 auto; }
+  .ws-page .course-hero.has-backdrop { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .ws-facts { grid-template-columns: minmax(0, 1fr); }
+  .course-page .ws-main .instructor-card { grid-template-columns: 96px minmax(0, 1fr); gap: 0.4rem 1rem; }
+  .course-page .ws-main .ws-teacher h2 { margin: 0; font-size: 1.35rem; }
+  .course-page .ws-teacher .founder-link { margin-top: 0.2rem; justify-self: start; }
+}
+
+/* ---------- Texto nunca sobre o rosto da foto ----------
+   Telas largas: a coluna de texto para antes do rosto (que fica a ~65% da largura).
+   Até 1100px: a foto vai em cima e o texto embaixo. */
+@media (min-width: 1101px) {
+  .ws-billboard .bb-content > *, .ws-page .course-hero-copy { max-width: min(40rem, 50vw); }
+}
+@media (max-width: 1100px) {
+  .ws-billboard .bb-slide { position: relative; flex-direction: column; align-items: stretch; min-height: 0; }
+  .ws-page .course-hero.has-backdrop { display: block; min-height: 0; padding-top: 0; }
+  .ws-billboard .bb-art, .ws-page .course-hero-backdrop { position: relative; display: block; width: 100%; height: clamp(250px, 56vw, 520px); aspect-ratio: auto; margin-top: 66px; object-position: 70% 22%; animation: none; }
+  .ws-billboard .bb-shade, .ws-page .course-hero-shade { top: 66px; bottom: auto; height: clamp(250px, 56vw, 520px); aspect-ratio: auto; background: linear-gradient(0deg, #070c17 0%, rgba(7,12,23,0) 30%); }
+  .ws-billboard .bb-content { margin-top: -1.5rem; padding-top: 0; padding-bottom: 2.5rem; }
+  .ws-page .course-hero.has-backdrop .course-hero-inner { margin-top: -1.5rem; }
+}
