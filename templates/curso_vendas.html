@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import icon %}
-{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=6">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=8">{% endblock %}
 {% block body_attrs %} class="course-page sales-page"{% endblock %}
 {% set m = course.meta %}
 {% set o = m.offer or {} %}
@@ -61,17 +61,32 @@
           <div>
             <h3><mark>{{ m.method.demo_title }}</mark></h3>
             <p>{{ m.method.demo_text }}</p>
-            <a class="btn btn-primary btn-lg" href="{{ m.demo_url }}" target="_blank" rel="noopener">Abrir a demo grátis {{ icon("arrow-right") }}</a>
+            <a class="btn btn-primary btn-lg" href="{{ m.demo_url }}" target="_blank" rel="noopener" data-open-demo>Abrir a demo grátis {{ icon("arrow-right") }}</a>
           </div>
-          <figure class="lab-mock" aria-label="Exemplo de exercício no Lab SQL">
-            <figcaption><span>Lab SQL · exercício 3.2</span><span class="lab-run">▶ Executar</span></figcaption>
-<pre><code><b>SELECT</b> categoria,
-       <b>COUNT</b>(*) <b>AS</b> total
-<b>FROM</b> tabela
-<b>GROUP BY</b> categoria
-<b>ORDER BY</b> total <b>DESC</b>;</code></pre>
-            <p>{{ icon("check") }} Resposta correta. Próximo exercício →</p>
-          </figure>
+          <div class="lab-mock lab-interactive" data-demo-url="{{ m.demo_url }}" aria-label="Mini laboratório interativo do Lab SQL">
+            <div class="lab-mock-head">
+              <span>Lab SQL · <code>candidatos</code> (TSE 2022)</span>
+              <button type="button" class="lab-run" id="lab-mini-run">▶ Executar</button>
+            </div>
+            <label class="sr-only" for="lab-mini-sql">Consulta SQL</label>
+            <textarea id="lab-mini-sql" class="lab-sql" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">SELECT nome_urna, sigla_uf, sigla_partido, votos
+FROM candidatos
+ORDER BY votos DESC
+LIMIT 5;</textarea>
+            <div class="lab-cols" aria-label="Colunas disponíveis">
+              <span>Colunas:</span>
+              <button type="button" data-col="nome_urna">nome_urna</button>
+              <button type="button" data-col="sigla_uf">sigla_uf</button>
+              <button type="button" data-col="sigla_partido">sigla_partido</button>
+              <button type="button" data-col="genero">genero</button>
+              <button type="button" data-col="raca">raca</button>
+              <button type="button" data-col="idade">idade</button>
+              <button type="button" data-col="votos">votos</button>
+              <button type="button" data-col="resultado">resultado</button>
+            </div>
+            <div id="lab-mini-out" class="lab-result" aria-live="polite"></div>
+            <div id="lab-mini-status" class="lab-status is-ok"></div>
+          </div>
         </div>
           {% endif %}
         {% if m.method.code %}
@@ -213,4 +228,21 @@
       <a class="btn btn-primary" href="#oferta">Ver a oferta</a>
     </div>
     {% endif %}
+
+    {% if m.method.demo_title %}
+    <div id="lab-demo-modal" class="lab-modal" hidden role="dialog" aria-modal="true" aria-label="Demonstração interativa do Lab SQL">
+      <div class="lab-modal-box">
+        <div class="lab-modal-bar">
+          <span><b>Lab SQL</b> · Demonstração ao vivo no navegador</span>
+          <div class="lab-modal-actions">
+            <a id="lab-demo-ext" href="{{ m.demo_url }}" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
+            <button type="button" id="lab-demo-close" class="lab-modal-close" aria-label="Fechar demonstração">✕ Fechar</button>
+          </div>
+        </div>
+        <div id="lab-demo-frame-wrap" class="lab-modal-frame"></div>
+      </div>
+    </div>
+    {% endif %}
 {% endblock %}
+
+{% block scripts %}{% if m.method.demo_title %}<script src="/assets/js/lab-mini.js?v=2" defer></script>{% endif %}{% endblock %}
