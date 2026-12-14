@@ -100,7 +100,8 @@ receive:
   - { title: "Lab SQL, liberado na hora", text: "Seu laboratório de prática, com exercícios corrigidos automaticamente." }
   - { title: "Versão 2.0 completa para começar hoje", text: "É a versão disponível por enquanto: todas as aulas e o material, do primeiro SELECT às subconsultas." }
   - { title: "Aulas novas da versão 3.0 em janeiro e fevereiro de 2027", text: "Chegam na sua área de membros sem custo extra." }
-  - { title: "3 encontros ao vivo com a Kizzy Terra", text: "1 em dezembro e 2 em janeiro, para tirar dúvidas e ir além.", note: { text: "Só quer o workshop de 12/12?", label: "Ele também é vendido avulso", href: /workshops/dados-eleitorais-sql/, until: "2026-12-12T17:00:00-03:00" } }
+  - { title: "Workshop de Análise de Dados Eleitorais", text: "Realizado em 12/12, gravação disponível." }
+  - { title: "2 encontros ao vivo com a Kizzy Terra", lines: ["09/01: vagas, carreira e planejamento de estudos", "23/01: tema a definir"] }
   - { title: "Certificado de conclusão", text: "Em seu nome, para colocar no currículo e no LinkedIn." }
   - { title: "1 ano de acesso a tudo", text: "Aulas, material e Lab, no seu ritmo." }
 

@@ -149,7 +149,7 @@ LIMIT 5;</textarea>
           <span class="eyebrow on-dark">Tudo o que você recebe</span>
           <h2 id="offer-h">Entrando hoje, você leva:</h2>
           <ul class="offer-list">
-            {% for i in m.receive %}<li>{{ icon("check") }}<div><h3>{{ i.title }}</h3><p>{{ i.text }}</p>{% if i.note %}<p class="offer-note" data-until="{{ i.note.until }}"{% if has_passed(i.note.until) %} hidden{% endif %}>{{ i.note.text }} <a href="{{ i.note.href }}">{{ i.note.label }} →</a></p>{% endif %}</div></li>{% endfor %}
+            {% for i in m.receive %}<li>{{ icon("check") }}<div><h3>{{ i.title }}</h3>{% if i.text %}<p>{{ i.text }}</p>{% endif %}{% if i.lines %}<p>{% for l in i.lines %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}{% if i.note %}<p class="offer-note" data-until="{{ i.note.until }}"{% if has_passed(i.note.until) %} hidden{% endif %}>{{ i.note.text }} <a href="{{ i.note.href }}">{{ i.note.label }} →</a></p>{% endif %}</div></li>{% endfor %}
           </ul>
           {% if o.bonus and o.bonus.show %}
           <aside class="sales-bonus" data-until="{{ o.bonus.deadline }}"><span>{{ o.bonus.badge }}</span><h3>{{ o.bonus.title }}</h3><p>{{ o.bonus.text }}</p></aside>

@@ -38,12 +38,12 @@
           <h2 class="bb-title">{{ w.title }}</h2>
           {{ ws.meta_line(w) }}
           <p class="bb-synopsis">{{ w.summary }}</p>
-          {{ ws.price_row(w) }}
+          {{ ws.price_row(w, recorded=false) }}
           <div class="bb-actions">
             {# Aqui o botão só leva à página do workshop; a compra é feita lá #}
             <a class="btn btn-primary btn-lg" href="{{ w.url }}" {{ ws.live(w) }}>Aproveitar oferta {{ icon("arrow-right") }}</a>
             {% if w.recording and w.recording.checkout %}
-            <a class="btn btn-primary btn-lg" href="{{ w.url }}" {{ ws.rec(w) }}>Ver a gravação {{ icon("arrow-right") }}</a>
+            <a class="btn btn-primary btn-lg" href="{{ w.url }}" {{ ws.rec(w) }}>Adquirir o workshop {{ icon("arrow-right") }}</a>
             {% else %}
             <span class="ws-soon" {{ ws.rec(w) }}>Gravação em breve</span>
             {% endif %}

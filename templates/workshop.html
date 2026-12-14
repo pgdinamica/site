@@ -40,7 +40,7 @@
           <div class="ws-box">
             <div>{{ ws.badge(w) }}</div>
             <p class="ws-box-price"><span {{ ws.live(w) }}>{{ w.price }}</span><span {{ ws.rec(w) }}>{{ m.recording.price if m.recording else w.price }}</span></p>
-            {% if m.installments %}<p class="ws-box-inst" {{ ws.live(w) }}>{{ m.installments }}</p>{% endif %}
+            {% if m.installments %}<p class="ws-box-inst">{{ m.installments }}</p>{% endif %}
             {{ ws.buy(w, cls="ws-wide") }}
             <ul class="ws-includes">
               {% for i in m.includes %}<li {{ ws.live(w) }}>{{ icon("check") }}{{ i }}</li>{% endfor %}
@@ -57,10 +57,11 @@
           <ul class="ws-facts" {{ ws.rec(w) }}>{{ facts(m.facts_recording) }}</ul>
 
           <section aria-labelledby="agenda-h">
-            <span class="eyebrow">O que vamos fazer</span>
+            <span class="eyebrow">O que você vai aprender</span>
             <h2 id="agenda-h">{{ m.agenda.title }}</h2>
             <div class="ws-intro">{{ m.agenda.intro|md }}</div>
             <ol class="ws-steps">{% for i in m.agenda["items"] %}<li><span>{{ "%02d"|format(loop.index) }}</span><div><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></li>{% endfor %}</ol>
+            {% if m.agenda.practice %}<div class="ws-note" {{ ws.rec(w) }}>{{ m.agenda.practice|md }}</div>{% endif %}
           </section>
 
           <section aria-labelledby="aud-h">

@@ -2,9 +2,9 @@
 {% macro live(w) %}data-until="{{ w.end }}"{% if w.ended %} hidden{% endif %}{% endmacro %}
 {% macro rec(w) %}data-after="{{ w.end }}"{% if not w.ended %} hidden{% endif %}{% endmacro %}
 
-{% macro badge(w, dated=true) %}
+{% macro badge(w, dated=true, recorded=true) %}
 <span class="ws-badge" {{ live(w) }}>Ao vivo{% if dated %} · {{ w.day }}{% endif %}</span>
-<span class="ws-badge is-green" {{ rec(w) }}>Gravação</span>
+{% if recorded %}<span class="ws-badge is-green" {{ rec(w) }}>Gravação</span>{% endif %}
 {%- endmacro %}
 
 {# Botão de compra. Sem checkout, mostra o aviso no lugar (sem botão). #}
@@ -27,9 +27,9 @@
 {%- endmacro %}
 
 {# Selo, preço e contagem regressiva #}
-{% macro price_row(w, price=true) %}
+{% macro price_row(w, price=true, recorded=true) %}
 <div class="ws-price-row">
-  {{ badge(w, dated=false) }}
+  {{ badge(w, dated=false, recorded=recorded) }}
   {% if price %}<b {{ live(w) }}>{{ w.price }}</b><b {{ rec(w) }}>{{ w.recording.price if w.recording else w.price }}</b>{% endif %}
   <span class="ws-count" data-until="{{ w.start }}"{% if has_passed(w.start) %} hidden{% endif %}>Começa em <span data-countdown="{{ w.start }}"></span></span>
   <span class="ws-count" data-after="{{ w.start }}"{% if not has_passed(w.start) %} hidden{% endif %}><span {{ live(w) }}>Acontecendo agora</span></span>

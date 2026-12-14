@@ -13,7 +13,7 @@ installments: ou em até 12x no cartão
 checkout: https://pay.kiwify.com.br/rKCqLHy
 recording:
   price: R$ 99
-  checkout: ""          # vazio = "Gravação em breve", sem botão
+  checkout: https://pay.kiwify.com.br/rKCqLHy   # vazio = "Gravação em breve", sem botão
 
 backdrop: /assets/img/workshops/dados-eleitorais-sql-backdrop.jpg
 thumb: /assets/img/workshops/dados-eleitorais-sql-thumb.jpg
@@ -34,15 +34,18 @@ includes:
   - Gravação na área de membros por 1 ano
 includes_recording:
   - Conteúdo editado e organizado na área de membros
+  - Acesso à gravação por 1 ano
+  - Prática no Lab SQL, no navegador
 
 agenda:
-  title: Da pergunta ao gráfico
-  intro: "**SQL é a ferramenta. Pensar com dados é o trabalho.** Poderia ser Python ou pandas: o que faz uma análise valer é o raciocínio por trás. A gente parte de perguntas sobre as eleições brasileiras e pratica cada passo no Lab SQL, com dados reais, até virar visualização."
+  title: Da pergunta à apresentação
+  intro: "**SQL é a ferramenta. Pensar com dados é o trabalho.** Poderia ser Python, poderia ser pandas: o que faz uma análise valer é o raciocínio por trás dela. Neste workshop, tudo começa com um desafio, que você vai resolver com um método de cinco etapas e dados reais das eleições brasileiras. No caminho, você aprende a:"
   items:
-    - { title: "Escolher uma boa pergunta", text: "O que dá para responder com os dados públicos do TSE, e o que não dá." }
-    - { title: "Entender o dado e extrair com SQL", text: "Saber o que cada linha representa antes de consultar, e juntar candidaturas, receitas, bens e resultados." }
-    - { title: "Conferir o número antes de confiar", text: "Os erros que fazem uma análise parecer certa sem estar." }
-    - { title: "Transformar o resultado em visualização", text: "Do resultado da consulta ao gráfico que conta a história." }
+    - { title: "Fazer perguntas melhores", text: "Sair de uma dúvida ampla e chegar a algo que os dados conseguem responder." }
+    - { title: "Consultar com segurança", text: "Entender o que há no banco e buscar as respostas com SQL." }
+    - { title: "Desconfiar do número", text: "Perceber quando um resultado parece certo, mas não está." }
+    - { title: "Contar o que descobriu", text: "Transformar resultados em gráficos e em uma apresentação clara." }
+  practice: "**Você pratica no seu ritmo.** Os exercícios no Lab SQL são separados por nível. Travou? Abra a dica, depois o esqueleto da consulta e só então a solução."
 
 audience:
   title: "Do “eu sei SQL” ao “eu sei responder perguntas com dados”"
@@ -70,6 +73,7 @@ faq:
   - { q: "Preciso saber SQL?", a: "Não precisa dominar. Quem está começando parte de consultas prontas; o Módulo 1 do curso ajuda a chegar mais confortável." }
   - { q: "Preciso instalar alguma coisa?", a: "Não. Você assiste pelo Zoom e pratica no Lab SQL, que roda no navegador. Quem compra só o workshop tem 1 mês de Lab.", live_only: true }
   - { q: "Comprei o workshop e agora quero o curso.", a: "Quem compra o workshop recebe um desconto para fazer o upgrade para o curso." }
+  - { q: "Preciso instalar alguma coisa?", a: "Não. Você assiste à gravação na área de membros e pratica no Lab SQL, que roda no navegador.", rec_only: true }
   - { q: "E se eu me arrepender?", a: "Como o workshop é um evento ao vivo, você pode pedir o reembolso a qualquer momento antes do horário de início, 12/12 às 14h (horário de Brasília). É só pedir pela Kiwify.", live_only: true }
   - { q: "E se eu me arrepender?", a: "Você tem 7 dias de garantia: é só pedir o reembolso pela Kiwify.", rec_only: true }
 ---
