@@ -5,7 +5,7 @@
 .sales-awards { background: var(--paper-2); border-bottom: 1px solid var(--paper-line); padding: 0.9rem 0; font-size: 0.88rem; }
 .sales-awards .wrap, .sales-awards ul { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; align-items: center; }
 .sales-awards ul { list-style: none; padding: 0; margin: 0; }
-.sales-demo { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; margin-top: 2.5rem; }
+.sales-demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; margin-top: 2.5rem; }
 .sales-demo h3 { font-size: 1.5rem; } .sales-demo p { margin: 0.7rem 0 1.2rem; color: var(--text); }
 .lab-mock { background: var(--ink-2); color: var(--on-dark); border-radius: var(--radius); padding: 1.1rem; box-shadow: var(--shadow-lg); min-width: 0; }
 .lab-mock figcaption { display: flex; justify-content: space-between; font-size: 0.82rem; color: var(--on-dark-muted); }
@@ -63,7 +63,7 @@
 .sales-offer .pricing-card .pricing-inst, .sales-offer .pricing-card .pricing-note { color: var(--text-muted); }
 .sales-offer .pricing-card .pricing-guarantee { color: var(--text); background: var(--paper-2); }
 .sales-offer .pricing-card .btn { width: 100%; justify-content: center; }
-@media (max-width: 960px) { .sales-demo, .sales-two, .offer-grid { grid-template-columns: 1fr; gap: 2rem; } .sales-offer .pricing-card { position: static; } }
+@media (max-width: 960px) { .sales-demo, .sales-two, .offer-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; } .sales-offer .pricing-card { position: static; } }
 .offer-grid > div > h2 { font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.6rem); line-height: 1.15; }
 .code-example { max-width: 620px; margin: 2.5rem auto 0; }
 .code-example > p { margin: 0; font: 0.88rem var(--font-mono); color: var(--emerald-bright); border-top: 1px solid var(--ink-line); padding-top: 0.8rem; }
@@ -80,9 +80,9 @@
 
 /* ---------- Mini Lab SQL interativo na página de vendas ---------- */
 .lab-interactive { display: flex; flex-direction: column; gap: 0.65rem; }
-.lab-mock-head { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--on-dark-muted); }
+.lab-mock-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; font-size: 0.82rem; color: var(--on-dark-muted); }
 .lab-mock-head code { color: var(--on-dark); font-family: var(--font-mono); font-size: 0.8rem; }
-button.lab-run { border: 0; font: inherit; font-size: 0.82rem; cursor: pointer; transition: transform 0.12s var(--ease), background 0.15s; }
+button.lab-run { border: 0; font: inherit; font-size: 0.82rem; cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: transform 0.12s var(--ease), background 0.15s; }
 button.lab-run:hover { background: var(--emerald-bright); transform: translateY(-1px); }
 button.lab-run:active { transform: translateY(0); }
 
@@ -93,7 +93,7 @@ button.lab-run:active { transform: translateY(0); }
 .lab-cols button { border: 1px solid var(--ink-line); background: rgba(10, 17, 32, 0.55); color: var(--on-dark-muted); font: 0.71rem/1.2 var(--font-mono); padding: 0.14rem 0.42rem; border-radius: 6px; cursor: pointer; }
 .lab-cols button:hover { color: var(--emerald-bright); border-color: rgba(16, 185, 129, 0.45); }
 
-.lab-result { max-height: 210px; overflow: auto; border: 1px solid var(--ink-line); border-radius: var(--radius-sm); background: var(--ink); font-size: 0.79rem; }
+.lab-result { max-height: 210px; max-width: 100%; overflow: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--ink-line); border-radius: var(--radius-sm); background: var(--ink); font-size: 0.79rem; }
 .lab-empty { padding: 0.65rem 0.8rem; color: var(--on-dark-muted); line-height: 1.45; }
 .lab-table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 0.76rem; }
 .lab-table th { position: sticky; top: 0; background: var(--ink-3); color: var(--on-dark-muted); text-align: left; font-weight: 600; padding: 0.42rem 0.65rem; border-bottom: 1px solid var(--ink-line); white-space: nowrap; }
@@ -119,7 +119,15 @@ button.lab-run:active { transform: translateY(0); }
 .lab-modal-close:hover { border-color: var(--emerald); color: var(--emerald-bright); }
 .lab-modal-frame { flex: 1; min-height: 0; background: var(--ink); }
 .lab-modal-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-@media (max-width: 640px) { .lab-modal { padding: 0; } .lab-modal-box { height: 100vh; border-radius: 0; } }
+@media (max-width: 640px) {
+  .lab-modal { padding: 0; }
+  .lab-modal-box { height: 100vh; height: 100dvh; border-radius: 0; }
+  .lab-modal-sub { display: none; }
+  .lab-modal-bar { padding: 0.55rem 0.75rem; gap: 0.5rem; }
+  .lab-modal-actions { gap: 0.55rem; }
+  .lab-sql { font-size: 16px; min-height: 108px; }
+  .sales-guarantee .wrap { flex-direction: column; text-align: center; gap: 1.2rem; }
+}
 
 /* Links discretos para o workshop avulso (longe do botão de compra) */
 .offer-list .offer-note { margin-top: 0.7rem; padding-top: 0.7rem; border-top: 1px solid var(--ink-line); font-size: 0.86rem; }
