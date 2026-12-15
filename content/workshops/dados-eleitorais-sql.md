@@ -16,6 +16,7 @@ recording:
   checkout: https://pay.kiwify.com.br/rKCqLHy   # vazio = "Gravação em breve", sem botão
 
 backdrop: /assets/img/workshops/dados-eleitorais-sql-backdrop.jpg
+hero_fg: /assets/img/workshops/dados-eleitorais-sql-fg.png
 thumb: /assets/img/workshops/dados-eleitorais-sql-thumb.jpg
 
 facts:

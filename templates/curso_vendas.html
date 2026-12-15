@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import icon %}
-{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=9">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=21">{% endblock %}
 {% block body_attrs %} class="course-page sales-page"{% endblock %}
 {% set m = course.meta %}
 {% set o = m.offer or {} %}
@@ -13,9 +13,12 @@
 {%- endmacro %}
 
 {% block content %}
-    <section class="course-hero has-backdrop" aria-labelledby="course-title">
+    <section class="course-hero has-backdrop{% if m.hero_fg %} has-fg{% endif %}" aria-labelledby="course-title">
       <img class="course-hero-backdrop" src="{{ course.backdrop }}" alt="" width="1920" height="1080" decoding="async">
       <div class="course-hero-shade" aria-hidden="true"></div>
+      {% if m.hero_fg %}
+      <img class="course-hero-fg" src="{{ m.hero_fg }}" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" aria-hidden="true">
+      {% endif %}
       <div class="wrap course-hero-inner">
         <div class="course-hero-copy">
           <p class="course-hero-kicker reveal">{{ course.title }} {{ course.edition }} · com {{ teacher.name }}</p>
@@ -53,6 +56,7 @@
     <section class="section c-pillars" id="demo">
       <div class="wrap">
         {{ heading(m.method.eyebrow or "O método", m.method.title, m.method.intro) }}
+        {% if m.method.code and not m.method.demo_title %}<div class="method-split">{% endif %}
         <div class="pillar-grid">
           {% for p in m.method["items"] %}<article class="pillar reveal"><span class="pillar-n">{{ "%02d"|format(loop.index) }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>{% endfor %}
         </div>
@@ -90,10 +94,21 @@ LIMIT 5;</textarea>
         </div>
           {% endif %}
         {% if m.method.code %}
-        <figure class="lab-mock code-example reveal"><figcaption><span>{{ m.method.code.file }}</span><span class="lab-run">python</span></figcaption>
-<pre><code>{{ m.method.code.source }}</code></pre>
-          <p>{{ m.method.code.output }}</p></figure>
+        <div class="lab-mock code-example py-interactive reveal" aria-label="Mini editor Python executável">
+          <div class="lab-mock-head">
+            <span>{{ m.method.code.file }}</span>
+            <div class="py-head-actions">
+              <button type="button" class="py-reset" id="py-mini-reset" title="Voltar ao código original">↺ Restaurar</button>
+              <button type="button" class="lab-run" id="py-mini-run">▶ Executar</button>
+            </div>
+          </div>
+          <label class="sr-only" for="py-mini-code">Código Python</label>
+          <textarea id="py-mini-code" class="lab-sql py-code" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">{{ m.method.code.source | trim }}</textarea>
+          <pre id="py-mini-out" class="py-out" aria-live="polite">{{ m.method.code.output }}</pre>
+          <span class="py-hint">Edite as notas ou o código acima e clique em <b>▶ Executar</b> · Python 3 no navegador</span>
+        </div>
         {% endif %}
+        {% if m.method.code and not m.method.demo_title %}</div>{% endif %}
       </div>
     </section>
 
@@ -109,9 +124,35 @@ LIMIT 5;</textarea>
         {% endif %}
         <div>
           {{ heading(m.syllabus_eyebrow or "Conteúdo", m.syllabus_title or "Os módulos", m.syllabus_intro or "") }}
+          {% if m.syllabus_flip %}
+          <div class="modules modules-flip">
+            {% for s in m.syllabus %}
+            <div class="module-flip reveal">
+              <button type="button" class="module-flip-btn" aria-expanded="false">
+                <span class="module-face module-front">
+                  <span class="module-front-info">
+                    <span class="module-n">{{ s.label or "Módulo " ~ loop.index }}</span>
+                    <span class="module-title">{{ s.title }}</span>
+                    {% if s.tag %}<span class="module-tag">{{ s.tag }}</span>{% endif %}
+                  </span>
+                  <span class="module-flip-cue" aria-hidden="true">↻</span>
+                </span>
+                <span class="module-face module-back">
+                  <span class="module-back-top">
+                    <span class="module-n">{{ s.label or "Módulo " ~ loop.index }} · {{ s.title }}</span>
+                    <span class="module-flip-cue" aria-hidden="true">↩</span>
+                  </span>
+                  <span class="module-back-text">{{ s.text }}</span>
+                </span>
+              </button>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
           <div class="modules">
             {% for s in m.syllabus %}<details class="module reveal"{% if loop.first %} open{% endif %}><summary><span class="module-n">{{ s.label or "Módulo " ~ loop.index }}</span><span class="module-title">{{ s.title }}</span>{% if s.tag %}<span class="module-tag">{{ s.tag }}</span>{% endif %}</summary><p class="module-text">{{ s.text }}</p></details>{% endfor %}
           </div>
+          {% endif %}
         </div>
       </div>
     </section>
@@ -191,14 +232,29 @@ LIMIT 5;</textarea>
     <section class="section c-careers">
       <div class="wrap">
         {{ heading("Para quem trabalha ou quer trabalhar com dados", m.careers.title) }}
-        <div class="pillar-grid">{% for c in m.careers["items"] %}<article class="pillar reveal"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></article>{% endfor %}</div>
+        <div class="pillar-grid">{% for c in m.careers["items"] %}<article class="pillar career-float reveal" style="--i: {{ loop.index0 }};"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></article>{% endfor %}</div>
       </div>
     </section>
     {% endif %}
 
     <section class="section c-audience" aria-label="Para quem é o curso">
       <div class="wrap audience-grid">
-        <article class="audience-card yes reveal"><h3>É para você se…</h3><ul class="sales-list">{% for t in m.fit.para_voce %}<li>{{ t }}</li>{% endfor %}</ul></article>
+        <article class="audience-card yes reveal">
+          <div class="fit-head">
+            <h3>É para você se…</h3>
+            <span class="fit-hint">Marque o que combina com você</span>
+          </div>
+          <div class="fit-checks">
+            {% for t in m.fit.para_voce %}
+            <label class="fit-check">
+              <input type="checkbox" value="{{ loop.index }}">
+              <span class="fit-box" aria-hidden="true">✓</span>
+              <span class="fit-txt">{{ t }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          <div class="fit-result" hidden aria-live="polite"></div>
+        </article>
         <article class="audience-card no reveal d1"><h3>Não é para você se…</h3><ul class="sales-list">{% for t in m.fit.nao_para_voce %}<li>{{ t|safe }}</li>{% endfor %}</ul></article>
       </div>
     </section>
@@ -245,4 +301,7 @@ LIMIT 5;</textarea>
     {% endif %}
 {% endblock %}
 
-{% block scripts %}{% if m.method.demo_title %}<script src="/assets/js/lab-mini.js?v=2" defer></script>{% endif %}{% endblock %}
+{% block scripts %}
+  {% if m.method.demo_title %}<script src="/assets/js/lab-mini.js?v=2" defer></script>{% endif %}
+  {% if m.method.code %}<script src="/assets/js/py-mini.js?v=2" defer></script>{% endif %}
+{% endblock %}

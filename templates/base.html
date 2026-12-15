@@ -15,6 +15,7 @@
   <title>{{ full_title }}</title>
   <meta name="description" content="{{ desc }}">
   <meta name="theme-color" content="#0a1120">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="canonical" href="{{ site.url ~ page.url }}">
 
   <meta property="og:type" content="{{ page.type }}">
@@ -46,7 +47,7 @@
   </main>
 
   {% block footer %}{% include "partials/footer.html" %}{% endblock %}
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=5" defer></script>
   <script src="/assets/js/carousel.js" defer></script>
   <script src="/assets/js/oferta.js" defer></script>
   <script src="/assets/js/origem.js" defer></script>

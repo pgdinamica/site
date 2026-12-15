@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import icon %}
 {% import "partials/workshop.html" as ws %}
-{% block styles %}<link rel="stylesheet" href="/assets/css/stream.css?v=3"><link rel="stylesheet" href="/assets/css/workshops.css?v=6">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/stream.css?v=3"><link rel="stylesheet" href="/assets/css/workshops.css?v=7">{% endblock %}
 {% block body_attrs %} class="stream-body ws-list-page"{% endblock %}
 
 {# mode: "live", "rec" ou "both" (vitrine com um workshop só: o mesmo card muda de estado) #}
@@ -30,9 +30,10 @@
     <!-- Destaque: o próximo workshop (sem próximos, a gravação mais recente) -->
     <section class="billboard ws-billboard" aria-label="Workshop em destaque">
       {% for w in workshops %}
-      <article class="bb-slide ws-hero" data-end="{{ w.end }}"{% if w.slug != featured.slug %} hidden{% endif %}>
+      <article class="bb-slide ws-hero{% if w.meta.hero_fg %} has-fg{% endif %}" data-end="{{ w.end }}"{% if w.slug != featured.slug %} hidden{% endif %}>
         <img class="bb-art" src="{{ w.backdrop }}" alt="" width="1920" height="1080" decoding="async">
         <div class="bb-shade" aria-hidden="true"></div>
+        {% if w.meta.hero_fg %}<img class="bb-fg" src="{{ w.meta.hero_fg }}" alt="" width="1920" height="1080" decoding="async" aria-hidden="true">{% endif %}
         <div class="wrap bb-content">
           <p class="bb-kicker"><img src="/assets/img/logo.png" width="10" height="20" alt=""> <span {{ ws.live(w) }}>Workshop ao vivo</span><span {{ ws.rec(w) }}>Workshop gravado</span></p>
           <h2 class="bb-title">{{ w.title }}</h2>

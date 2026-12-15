@@ -7,6 +7,7 @@ template: curso_vendas.html
 badge: Mais popular
 cover: /assets/img/cursos/python-do-jeito-certo-square.jpg
 backdrop: /assets/img/cursos/python-do-jeito-certo-backdrop.jpg
+hero_fg: /assets/img/cursos/python-do-jeito-certo-fg.png
 thumb: /assets/img/cursos/python-do-jeito-certo-thumb.jpg
 topics: ["Programação"]
 pinned: true

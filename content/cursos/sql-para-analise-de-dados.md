@@ -6,6 +6,7 @@ type: pago
 template: curso_vendas.html   # layout próprio da página de vendas
 cover: /assets/img/cursos/sql-para-analise-de-dados-square.jpg
 backdrop: /assets/img/cursos/sql-para-analise-de-dados-backdrop.jpg
+hero_fg: /assets/img/cursos/sql-para-analise-de-dados-fg.png
 thumb: /assets/img/cursos/sql-para-analise-de-dados-thumb.jpg
 topics: ["Dados", "SQL"]
 billboard: 1   # destaque do topo de /cursos/ (hoje só o SQL)
@@ -84,6 +85,7 @@ outcomes:
   - "Responder perguntas de negócio com GROUP BY, CASE e subconsultas."
   - "Chegar num teste técnico sabendo o que está fazendo."
 
+syllabus_flip: true
 syllabus:
   - { title: "Começando", text: "O que é um banco relacional · tabelas, linhas e colunas" }
   - { title: "Consultas e agregações", text: "SELECT · WHERE · ORDER BY · LIKE · COUNT · SUM · GROUP BY · HAVING · CASE" }

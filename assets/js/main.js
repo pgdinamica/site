@@ -116,4 +116,66 @@
     }, { rootMargin: "-40% 0px -55% 0px", threshold: 0 });
     subLinks.forEach(function (a) { var el = document.querySelector(a.getAttribute("href")); if (el) po.observe(el); });
   }
+
+  /* ---- Module cards 3D flip ---- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".module-flip-btn");
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
+  });
+
+  /* ---- Floating career cards 3D hover ---- */
+  if (!reduceMotion) {
+    document.querySelectorAll(".career-float").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = card.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width;
+        var ny = (e.clientY - r.top) / r.height;
+        card.style.setProperty("--rx", ((0.5 - ny) * 6).toFixed(2) + "deg");
+        card.style.setProperty("--ry", ((nx - 0.5) * 7).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+      });
+    });
+  }
+
+  /* ---- Hero 3-layer subtle mouse parallax ---- */
+  if (!reduceMotion) {
+    document.querySelectorAll(".course-hero.has-fg, .ws-hero.has-fg").forEach(function (hero) {
+      hero.addEventListener("pointermove", function (e) {
+        if (e.pointerType === "touch") return;
+        var r = hero.getBoundingClientRect();
+        var nx = (e.clientX - r.left) / r.width - 0.5;
+        var ny = (e.clientY - r.top) / r.height - 0.5;
+        hero.style.setProperty("--px", (nx * 16).toFixed(1) + "px");
+        hero.style.setProperty("--py", (ny * 9).toFixed(1) + "px");
+      });
+      hero.addEventListener("pointerleave", function () {
+        hero.style.setProperty("--px", "0px");
+        hero.style.setProperty("--py", "0px");
+      });
+    });
+  }
+
+  /* ---- Interactive "É para você se..." checklist ---- */
+  document.querySelectorAll(".fit-checks").forEach(function (wrap) {
+    var box = wrap.closest(".audience-card");
+    var res = box && box.querySelector(".fit-result");
+    var total = wrap.querySelectorAll('input[type="checkbox"]').length;
+    if (!res) return;
+
+    wrap.addEventListener("change", function () {
+      var n = wrap.querySelectorAll('input[type="checkbox"]:checked').length;
+      if (!n) {
+        res.hidden = true;
+        return;
+      }
+      res.hidden = false;
+      res.innerHTML = "<span><b>" + n + " de " + total + " sinais marcados:</b> este curso foi feito para o seu momento.</span>" +
+        '<a href="#oferta">Ver a oferta →</a>';
+    });
+  });
 })();
