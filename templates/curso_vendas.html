@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import icon %}
-{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=5">{% endblock %}
+{% block styles %}<link rel="stylesheet" href="/assets/css/pages.css?v=2"><link rel="stylesheet" href="/assets/css/vendas.css?v=21">{% endblock %}
 {% block body_attrs %} class="course-page sales-page"{% endblock %}
 {% set m = course.meta %}
 {% set o = m.offer or {} %}
@@ -13,9 +13,12 @@
 {%- endmacro %}
 
 {% block content %}
-    <section class="course-hero has-backdrop" aria-labelledby="course-title">
+    <section class="course-hero has-backdrop{% if m.hero_fg %} has-fg{% endif %}" aria-labelledby="course-title">
       <img class="course-hero-backdrop" src="{{ course.backdrop }}" alt="" width="1920" height="1080" decoding="async">
       <div class="course-hero-shade" aria-hidden="true"></div>
+      {% if m.hero_fg %}
+      <img class="course-hero-fg" src="{{ m.hero_fg }}" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" aria-hidden="true">
+      {% endif %}
       <div class="wrap course-hero-inner">
         <div class="course-hero-copy">
           <p class="course-hero-kicker reveal">{{ course.title }} {{ course.edition }} · com {{ teacher.name }}</p>
@@ -53,6 +56,7 @@
     <section class="section c-pillars" id="demo">
       <div class="wrap">
         {{ heading(m.method.eyebrow or "O método", m.method.title, m.method.intro) }}
+        {% if m.method.code and not m.method.demo_title %}<div class="method-split">{% endif %}
         <div class="pillar-grid">
           {% for p in m.method["items"] %}<article class="pillar reveal"><span class="pillar-n">{{ "%02d"|format(loop.index) }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></article>{% endfor %}
         </div>
@@ -61,24 +65,50 @@
           <div>
             <h3><mark>{{ m.method.demo_title }}</mark></h3>
             <p>{{ m.method.demo_text }}</p>
-            <a class="btn btn-primary btn-lg" href="{{ m.demo_url }}" target="_blank" rel="noopener">Abrir a demo grátis {{ icon("arrow-right") }}</a>
+            <a class="btn btn-primary btn-lg" href="{{ m.demo_url }}" target="_blank" rel="noopener" data-open-demo>Abrir a demo grátis {{ icon("arrow-right") }}</a>
           </div>
-          <figure class="lab-mock" aria-label="Exemplo de exercício no Lab SQL">
-            <figcaption><span>Lab SQL · exercício 3.2</span><span class="lab-run">▶ Executar</span></figcaption>
-<pre><code><b>SELECT</b> categoria,
-       <b>COUNT</b>(*) <b>AS</b> total
-<b>FROM</b> tabela
-<b>GROUP BY</b> categoria
-<b>ORDER BY</b> total <b>DESC</b>;</code></pre>
-            <p>{{ icon("check") }} Resposta correta. Próximo exercício →</p>
-          </figure>
+          <div class="lab-mock lab-interactive" data-demo-url="{{ m.demo_url }}" aria-label="Mini laboratório interativo do Lab SQL">
+            <div class="lab-mock-head">
+              <span>Lab SQL · <code>candidatos</code> (TSE 2022)</span>
+              <button type="button" class="lab-run" id="lab-mini-run">▶ Executar</button>
+            </div>
+            <label class="sr-only" for="lab-mini-sql">Consulta SQL</label>
+            <textarea id="lab-mini-sql" class="lab-sql" rows="4" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">SELECT nome_urna, sigla_uf, sigla_partido, votos
+FROM candidatos
+ORDER BY votos DESC
+LIMIT 5;</textarea>
+            <div class="lab-cols" aria-label="Colunas disponíveis">
+              <span>Colunas:</span>
+              <button type="button" data-col="nome_urna">nome_urna</button>
+              <button type="button" data-col="sigla_uf">sigla_uf</button>
+              <button type="button" data-col="sigla_partido">sigla_partido</button>
+              <button type="button" data-col="genero">genero</button>
+              <button type="button" data-col="raca">raca</button>
+              <button type="button" data-col="idade">idade</button>
+              <button type="button" data-col="votos">votos</button>
+              <button type="button" data-col="resultado">resultado</button>
+            </div>
+            <div id="lab-mini-out" class="lab-result" aria-live="polite"></div>
+            <div id="lab-mini-status" class="lab-status is-ok"></div>
+          </div>
         </div>
           {% endif %}
         {% if m.method.code %}
-        <figure class="lab-mock code-example reveal"><figcaption><span>{{ m.method.code.file }}</span><span class="lab-run">python</span></figcaption>
-<pre><code>{{ m.method.code.source }}</code></pre>
-          <p>{{ m.method.code.output }}</p></figure>
+        <div class="lab-mock code-example py-interactive reveal" aria-label="Mini editor Python executável">
+          <div class="lab-mock-head">
+            <span>{{ m.method.code.file }}</span>
+            <div class="py-head-actions">
+              <button type="button" class="py-reset" id="py-mini-reset" title="Voltar ao código original">↺ Restaurar</button>
+              <button type="button" class="lab-run" id="py-mini-run">▶ Executar</button>
+            </div>
+          </div>
+          <label class="sr-only" for="py-mini-code">Código Python</label>
+          <textarea id="py-mini-code" class="lab-sql py-code" rows="7" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off">{{ m.method.code.source | trim }}</textarea>
+          <pre id="py-mini-out" class="py-out" aria-live="polite">{{ m.method.code.output }}</pre>
+          <span class="py-hint">Edite as notas ou o código acima e clique em <b>▶ Executar</b> · Python 3 no navegador</span>
+        </div>
         {% endif %}
+        {% if m.method.code and not m.method.demo_title %}</div>{% endif %}
       </div>
     </section>
 
@@ -94,9 +124,35 @@
         {% endif %}
         <div>
           {{ heading(m.syllabus_eyebrow or "Conteúdo", m.syllabus_title or "Os módulos", m.syllabus_intro or "") }}
+          {% if m.syllabus_flip %}
+          <div class="modules modules-flip">
+            {% for s in m.syllabus %}
+            <div class="module-flip reveal">
+              <button type="button" class="module-flip-btn" aria-expanded="false">
+                <span class="module-face module-front">
+                  <span class="module-front-info">
+                    <span class="module-n">{{ s.label or "Módulo " ~ loop.index }}</span>
+                    <span class="module-title">{{ s.title }}</span>
+                    {% if s.tag %}<span class="module-tag">{{ s.tag }}</span>{% endif %}
+                  </span>
+                  <span class="module-flip-cue" aria-hidden="true">↻</span>
+                </span>
+                <span class="module-face module-back">
+                  <span class="module-back-top">
+                    <span class="module-n">{{ s.label or "Módulo " ~ loop.index }} · {{ s.title }}</span>
+                    <span class="module-flip-cue" aria-hidden="true">↩</span>
+                  </span>
+                  <span class="module-back-text">{{ s.text }}</span>
+                </span>
+              </button>
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
           <div class="modules">
             {% for s in m.syllabus %}<details class="module reveal"{% if loop.first %} open{% endif %}><summary><span class="module-n">{{ s.label or "Módulo " ~ loop.index }}</span><span class="module-title">{{ s.title }}</span>{% if s.tag %}<span class="module-tag">{{ s.tag }}</span>{% endif %}</summary><p class="module-text">{{ s.text }}</p></details>{% endfor %}
           </div>
+          {% endif %}
         </div>
       </div>
     </section>
@@ -134,7 +190,7 @@
           <span class="eyebrow on-dark">Tudo o que você recebe</span>
           <h2 id="offer-h">Entrando hoje, você leva:</h2>
           <ul class="offer-list">
-            {% for i in m.receive %}<li>{{ icon("check") }}<div><h3>{{ i.title }}</h3><p>{{ i.text }}</p></div></li>{% endfor %}
+            {% for i in m.receive %}<li>{{ icon("check") }}<div><h3>{{ i.title }}</h3>{% if i.text %}<p>{{ i.text }}</p>{% endif %}{% if i.lines %}<p>{% for l in i.lines %}{{ l }}{% if not loop.last %}<br>{% endif %}{% endfor %}</p>{% endif %}{% if i.note %}<p class="offer-note" data-until="{{ i.note.until }}"{% if has_passed(i.note.until) %} hidden{% endif %}>{{ i.note.text }} <a href="{{ i.note.href }}">{{ i.note.label }} →</a></p>{% endif %}</div></li>{% endfor %}
           </ul>
           {% if o.bonus and o.bonus.show %}
           <aside class="sales-bonus" data-until="{{ o.bonus.deadline }}"><span>{{ o.bonus.badge }}</span><h3>{{ o.bonus.title }}</h3><p>{{ o.bonus.text }}</p></aside>
@@ -142,9 +198,9 @@
         </div>
         <div class="pricing-card">
           {% if m.offer %}
-          <h2><span data-until="{{ o.deadline }}">Preço da Black</span><span data-after="{{ o.deadline }}" hidden>Investimento</span></h2>
+          <h2><span data-until="{{ o.deadline }}">{{ o.title or "Preço da Black" }}</span><span data-after="{{ o.deadline }}" hidden>Investimento</span></h2>
           <div class="sales-count" data-until="{{ o.deadline }}" data-countdown="{{ o.deadline }}" data-boxes role="timer">{% for u in ["dias","horas","min","seg"] %}<div><b>--</b><span>{{ u }}</span></div>{% endfor %}</div>
-          <p class="sales-after" data-until="{{ o.deadline }}">Depois da Black: <s>{{ o.price_after }}</s></p>
+          <p class="sales-after" data-until="{{ o.deadline }}">{{ o.after_label or "Depois da Black:" }} <s>{{ o.price_after }}</s></p>
           <p class="pricing-price" data-until="{{ o.deadline }}">{{ o.price }}</p>
           <p class="pricing-price" data-after="{{ o.deadline }}" hidden>{{ o.price_after }}</p>
           {% else %}
@@ -152,7 +208,7 @@
           <p class="pricing-price">{{ course.price_label }}</p>
           {% endif %}
           {% if m.installments %}<p class="pricing-inst" data-until="{{ o.deadline }}">{{ m.installments }}</p>{% endif %}
-          {% if m.offer %}<p class="pricing-note" data-until="{{ o.deadline }}">Esta é a última vez que o {{ course.title }} {{ course.edition }} sai por este preço.</p>{% else %}<p class="pricing-note">{{ m.price_note }}</p>{% endif %}
+          {% if m.offer %}{% if o.note %}<p class="pricing-note" data-until="{{ o.deadline }}"><b>{{ o.note }}</b></p>{% endif %}<p class="pricing-note" data-until="{{ o.deadline }}">Esta é a última vez que o {{ course.title }} {{ course.edition }} sai por este preço.</p>{% else %}<p class="pricing-note">{{ m.price_note }}</p>{% endif %}
           {% if m.checkout %}
           <a class="btn btn-primary btn-lg" href="{{ m.checkout }}" target="_blank" rel="noopener">{% if m.offer %}<span data-until="{{ o.deadline }}">Quero garantir os {{ o.price }}</span><span data-after="{{ o.deadline }}" hidden>{{ m.cta }}</span>{% else %}{{ m.cta }}{% endif %}</a>
           {% else %}
@@ -176,14 +232,29 @@
     <section class="section c-careers">
       <div class="wrap">
         {{ heading("Para quem trabalha ou quer trabalhar com dados", m.careers.title) }}
-        <div class="pillar-grid">{% for c in m.careers["items"] %}<article class="pillar reveal"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></article>{% endfor %}</div>
+        <div class="pillar-grid">{% for c in m.careers["items"] %}<article class="pillar career-float reveal" style="--i: {{ loop.index0 }};"><h3>{{ c.title }}</h3><p>{{ c.text }}</p></article>{% endfor %}</div>
       </div>
     </section>
     {% endif %}
 
     <section class="section c-audience" aria-label="Para quem é o curso">
       <div class="wrap audience-grid">
-        <article class="audience-card yes reveal"><h3>É para você se…</h3><ul class="sales-list">{% for t in m.fit.para_voce %}<li>{{ t }}</li>{% endfor %}</ul></article>
+        <article class="audience-card yes reveal">
+          <div class="fit-head">
+            <h3>É para você se…</h3>
+            <span class="fit-hint">Marque o que combina com você</span>
+          </div>
+          <div class="fit-checks">
+            {% for t in m.fit.para_voce %}
+            <label class="fit-check">
+              <input type="checkbox" value="{{ loop.index }}">
+              <span class="fit-box" aria-hidden="true">✓</span>
+              <span class="fit-txt">{{ t }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          <div class="fit-result" hidden aria-live="polite"></div>
+        </article>
         <article class="audience-card no reveal d1"><h3>Não é para você se…</h3><ul class="sales-list">{% for t in m.fit.nao_para_voce %}<li>{{ t|safe }}</li>{% endfor %}</ul></article>
       </div>
     </section>
@@ -192,7 +263,7 @@
       <div class="wrap c-narrow">
         <span class="eyebrow reveal">Dúvidas</span>
         <h2 id="faq-h" class="reveal d1">Perguntas frequentes</h2>
-        <div class="faq">{% for f in course.faq %}<details class="faq-item"{% if f.offer_only %} data-until="{{ o.deadline }}"{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+        <div class="faq">{% for f in course.faq %}<details class="faq-item"{% if f.offer_only %} data-until="{{ o.deadline }}"{% elif f.until %} data-until="{{ f.until }}"{% if has_passed(f.until) %} hidden{% endif %}{% endif %}><summary>{{ f.q }}</summary><p>{% if f.html %}{{ f.html|safe }}{% else %}{{ f.a }}{% endif %}</p></details>{% endfor %}</div>
       </div>
     </section>
 
@@ -213,4 +284,24 @@
       <a class="btn btn-primary" href="#oferta">Ver a oferta</a>
     </div>
     {% endif %}
+
+    {% if m.method.demo_title %}
+    <div id="lab-demo-modal" class="lab-modal" hidden role="dialog" aria-modal="true" aria-label="Demonstração interativa do Lab SQL">
+      <div class="lab-modal-box">
+        <div class="lab-modal-bar">
+          <span><b>Lab SQL</b><span class="lab-modal-sub"> · Demonstração ao vivo no navegador</span></span>
+          <div class="lab-modal-actions">
+            <a id="lab-demo-ext" href="{{ m.demo_url }}" target="_blank" rel="noopener">Abrir em nova aba ↗</a>
+            <button type="button" id="lab-demo-close" class="lab-modal-close" aria-label="Fechar demonstração">✕ Fechar</button>
+          </div>
+        </div>
+        <div id="lab-demo-frame-wrap" class="lab-modal-frame"></div>
+      </div>
+    </div>
+    {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {% if m.method.demo_title %}<script src="/assets/js/lab-mini.js?v=2" defer></script>{% endif %}
+  {% if m.method.code %}<script src="/assets/js/py-mini.js?v=2" defer></script>{% endif %}
 {% endblock %}

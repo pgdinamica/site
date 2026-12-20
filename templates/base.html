@@ -15,6 +15,7 @@
   <title>{{ full_title }}</title>
   <meta name="description" content="{{ desc }}">
   <meta name="theme-color" content="#0a1120">
+  {% if page.noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="canonical" href="{{ site.url ~ page.url }}">
 
   <meta property="og:type" content="{{ page.type }}">
@@ -34,7 +35,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   {% block fonts %}{% endblock %}
-  <link rel="stylesheet" href="/assets/css/styles.css?v=3">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=4">
   {% block styles %}{% endblock %}
 </head>
 <body{% block body_attrs %}{% endblock %}>
@@ -46,9 +47,10 @@
   </main>
 
   {% block footer %}{% include "partials/footer.html" %}{% endblock %}
-  <script src="/assets/js/main.js" defer></script>
+  <script src="/assets/js/main.js?v=5" defer></script>
   <script src="/assets/js/carousel.js" defer></script>
   <script src="/assets/js/oferta.js" defer></script>
+  <script src="/assets/js/origem.js" defer></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

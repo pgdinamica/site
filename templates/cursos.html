@@ -44,7 +44,7 @@
           {% set of = c.meta.get("offer") %}
           {% if of %}
           <div class="bb-offer" data-until="{{ of.deadline }}">
-            <span class="bb-offer-tag">Black Friday</span>
+            <span class="bb-offer-tag">{{ of.tag or "Black Friday" }}</span>
             <p><b>{{ of.price }}</b> <s>{{ of.price_after }}</s></p>
             <p class="bb-offer-time">Termina em <span data-countdown="{{ of.deadline }}"></span></p>
           </div>

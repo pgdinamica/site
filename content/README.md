@@ -185,3 +185,11 @@ Cada rede vira um carrossel com o conteúdo incorporado. Redes sem links não ap
 | `data/imprensa.yml`  | Menções na imprensa (da mais recente para a mais antiga) |
 | `data/palestras.yml` | Palestras oferecidas                                  |
 | `data/marcas.yml`    | Marcas com que já trabalhamos                         |
+
+## Workshops
+
+Um arquivo por workshop em `content/workshops/<slug>.md` (o nome do arquivo vira o endereço
+`/workshops/<slug>/`). Copie um existente. `start` e `end` precisam do fuso
+(`"2026-12-12T14:00:00-03:00"`): antes de `end` o workshop aparece como "ao vivo"; depois, como
+"gravação", sozinho. Enquanto `recording.checkout` estiver vazio, aparece "Gravação em breve".
+Os temas (`topics`) viram os filtros de `/workshops/`.
